@@ -1,4 +1,4 @@
-const API_URL = "";
+const API_URL = "/api";
 
 let studyMinutes = 25;
 let shortBreakMinutes = 5;

@@ -1,5 +1,5 @@
 (() => {
-    const API = "";
+    const API = "/api";
     const $ = id => document.getElementById(id);
 
     const today = new Date();
@@ -26,7 +26,7 @@
     }
 
     async function getJson(path) {
-        const res = await fetch(`${path}`, {
+        const res = await fetch(`${API}${path}`, {
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
         });
         if (!res.ok) throw new Error(`${path} failed (${res.status})`);
@@ -42,7 +42,7 @@
         return {
             title: t.title || t.name || t.task_name || "Untitled task",
             date,
-            done: Boolean(Number(t.completed ?? t.is_completed ?? 0)) || t.status === "completed"
+            done: Boolean(Number(t.completed ?? t.is_completed ?? 0)) || t.status === "completed" || t.task_status === "done"
         };
     }
 
