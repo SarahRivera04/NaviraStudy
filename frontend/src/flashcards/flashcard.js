@@ -149,7 +149,6 @@ async function loadFlashcards(deckId) {
     }  
 }
 
-
 //---- Flashcard Form ---
 function openFlashcardForm() {
     document.getElementById("flashcard-form").innerHTML = `
@@ -160,16 +159,13 @@ function openFlashcardForm() {
 
         <div class="field">
             <label>Definition</label>
-            <textarea
-                id="flashcard-definition">
-            </textarea>
+            <textarea id="flashcard-definition"></textarea>
         </div>
 
-        <button
-            class="addflash-btn"
-            onclick="createFlashcard()">
-            Add Flashcard
-        </button>
+        <div class="btn-group">
+            <button class="addflash-btn" onclick="createFlashcard()">Add Flashcard</button>
+            <button class="addflash-btn" onclick="closeFlashcardForm()">Cancel</button>
+        </div>
 
         <div class="divider">
             <span class="divider-line"></span>
@@ -179,6 +175,16 @@ function openFlashcardForm() {
             <span class="divider-line"></span>
         </div>
     `;
+}
+
+function closeFlashcardForm() {
+    document.getElementById("flashcard-form").innerHTML = "";
+}
+
+function cancelEdit(button) {
+    const card = button.closest(".task-card");
+    card.querySelector(".edit-form").remove();
+    card.querySelector(".flash-acts").style.display = "";
 }
 
 //---- Create Flashcard ---- 
