@@ -88,7 +88,7 @@ async function loadProfile() {
 
         const response =
             await fetch(
-                "http://localhost:3000/api/profile",
+                "/api/profile",
                 {
                     headers: {
                         Authorization:
@@ -214,7 +214,7 @@ async function saveProfile() {
             formData.append("picture", selectedProfilePictureFile);
 
             const uploadResponse = await fetch(
-                "http://localhost:3000/api/profile/upload-profile-picture",
+                "/api/profile/upload-profile-picture",
                 {
                     method: "POST",
                     headers: { Authorization: `Bearer ${token}` },
@@ -238,7 +238,7 @@ async function saveProfile() {
             if (next !== conf) throw new Error("New passwords don't match.");
             if (next.length < 8) throw new Error("Password must be at least 8 characters.");
 
-            const r = await fetch("http://localhost:3000/api/profile/password", {
+            const r = await fetch("/api/profile/password", {
                 method: "PUT",
                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                 body: JSON.stringify({ currentPassword: curr, newPassword: next })
@@ -248,7 +248,7 @@ async function saveProfile() {
 
         const response =
             await fetch(
-                "http://localhost:3000/api/profile",
+                "/api/profile",
                 {
                     method: "PUT",
 

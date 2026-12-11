@@ -1,5 +1,5 @@
 (() => {
-    const API = "http://localhost:3000/api";
+    const API = "/api";
     const DEFAULT_PFP = "/images/default-pfp.png";
     const DEFAULT_BANNER = "/images/default-banner.jpg";
     const POLL_MS = 30000;

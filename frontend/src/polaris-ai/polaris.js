@@ -1,5 +1,5 @@
 (() => {
-    const CHAT_URL = "http://localhost:3000/api/ai/chat";
+    const CHAT_URL = "/api/ai/chat";
     const MAX_HISTORY = 12;   // last messages sent so Polaris remembers the conversation
     const GREETING = "Hi! I'm Polaris, your study buddy. What are you working on today?";
 
