@@ -43,7 +43,7 @@ app.use(
 
 app.use(
  express.static(
-  path.resolve(__dirname, "../../frontend/src")
+  path.resolve(__dirname, "../../frontend")
  )
 );
 
