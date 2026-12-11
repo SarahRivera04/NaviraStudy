@@ -7,9 +7,10 @@ const pool = mysql.createPool({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD, 
     database: process.env.DB_NAME,
+    ssl: process.env.DB_SSL === "true" ? { minVersion: "TLSv1.2", rejectUnauthorized: true } : undefined,
+    allowPublicKeyRetrieval: ["localhost", "127.0.0.1"].includes(process.env.DB_HOST),
     waitForConnections: true,
     connectionLimit: 10,
-    allowPublicKeyRetrieval: true
 });
 
 pool.getConnection((err, conn) => {
