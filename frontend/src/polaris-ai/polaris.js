@@ -18,11 +18,6 @@
         }
     });
 
-    /*---- RENDERING ----
-       Everything is built with createElement/textContent, never innerHTML,
-       so nothing a user or the AI writes can inject HTML into the page. */
-
-    // **bold** -> <strong>, everything else stays plain text
     function appendInline(el, text) {
         text.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
             if (/^\*\*[^*]+\*\*$/.test(part)) {
