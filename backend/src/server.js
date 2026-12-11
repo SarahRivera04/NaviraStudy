@@ -43,13 +43,13 @@ app.use(
 
 app.use(
  express.static(
-  path.resolve(__dirname, "../../frontend")
+  path.resolve(__dirname, "../../frontend/src")
  )
 );
 
 app.get("/", (req, res) => {
  res.sendFile(
-  path.resolve(__dirname, "../../frontend/login.html")
+  path.resolve(__dirname, "../../frontend/src/authentication/login.html")
  );
 });
 
