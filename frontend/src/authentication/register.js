@@ -1,4 +1,4 @@
-const API = 'http://localhost:3000';
+const API = "";
 
 async function handleRegister() {
     const first_name = document.getElementById('reg-first-name').value.trim();
@@ -22,7 +22,7 @@ async function handleRegister() {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5000);
 
-        const res = await fetch(`${API}/api/auth/register`, {
+        const res = await fetch(`/api/auth/register`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({first_name, last_name, username, email, password}),

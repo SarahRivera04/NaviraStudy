@@ -1,4 +1,4 @@
-const API = "http://localhost:3000";
+const API = "";
 
 async function handleLogin() {
     const email = document.getElementById('login-email').value.trim();
@@ -19,7 +19,7 @@ async function handleLogin() {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 5000);
 
-        const res = await fetch(`${API}/api/auth/login`, {
+        const res = await fetch(`/api/auth/login`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({ email, password }),

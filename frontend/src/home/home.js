@@ -1,5 +1,5 @@
 (() => {
-    const API = "http://localhost:3000/api";
+    const API = "";
     const $ = id => document.getElementById(id);
 
     const today = new Date();
@@ -26,7 +26,7 @@
     }
 
     async function getJson(path) {
-        const res = await fetch(`${API}${path}`, {
+        const res = await fetch(`${path}`, {
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
         });
         if (!res.ok) throw new Error(`${path} failed (${res.status})`);
