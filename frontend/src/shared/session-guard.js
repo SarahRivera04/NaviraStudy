@@ -2,7 +2,6 @@
     const LOGIN_PAGE = "/frontend/src/authentication/login.html";
     let shown = false;
 
-    // Returns a message if the user needs to log in, otherwise null
     function sessionProblem() {
         const token = localStorage.getItem("token");
         if (!token) return "Please log in to continue.";
