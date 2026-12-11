@@ -1,0 +1,141 @@
+.practice-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 15px auto 30px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.practice-card {
+    width: min(90vw, 850px);
+    height: min(55vh, 350px);
+    background: rgba(49,56,106,.95);
+    border: 3px solid #d8af72;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    margin-top: 15px;
+    color: white;
+    font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+    font-family: "Lora", serif;
+    cursor: pointer;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.practice-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.practice-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.practice-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.practice-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.progress {
+    width: min(90vw, 850px);
+    height: 40px;
+}
+
+.progress-bar {
+    background: #d8af72;
+    color: #25244b;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width .3s ease;
+}
+
+#practice-status {
+    color: white;
+    opacity: .8;
+}
+
+.practice-buttons {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.practice-buttons button {
+    min-width: 180px;
+    padding: 15px 30px;
+    background: rgba(49, 56, 106, 0.95);
+    border: 2px solid #d8af72;
+    border-radius: 14px;
+    color: #d8af72;
+    font-size: 1.2rem;
+    font-family: 'Lora', serif;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.practice-buttons button:hover {
+    background: #d8af72;
+    color: #2D336B;
+    transform: translateY(-2px);
+}
+
+.practice-buttons button:active {
+    transform: translateY(0);
+}
+
+.study-btn {
+    min-width: 220px;
+    padding: 16px 30px;
+    background: rgba(49,56,106,.95);
+    border: 2px solid #d8af72;
+    border-radius: 14px;
+    color: #d8af72;
+    font-size: 1.2rem;
+    font-family: "Lora", serif;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.study-btn:hover {
+    background: #d8af72;
+    color: #2D336B;
+    transform: translateY(-2px);
+}
+
+
+h2, p {
+    color: #d8af72;
+}
+
+.locked-practice {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.flashcard-board {
+    width: min(1000px, 90vw);
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}

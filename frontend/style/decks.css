@@ -1,0 +1,140 @@
+.flashcard-form {
+    padding-bottom: 7px;
+}
+
+.study-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 40px;
+
+    margin-bottom: 20px;
+
+}
+
+.study-btn {
+
+    min-width: 180px;
+
+    padding: 14px 24px;
+
+    background: rgba(255,255,255,.08);
+
+    color: #d8af72;
+
+    border: 2px solid #d8af72;
+
+    border-radius: 14px;
+
+    font-size: 1.1rem;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+
+}
+
+.study-btn:hover {
+
+    background: #d8af72;
+
+    color: #25244b;
+
+}
+
+.practice-dropdown {
+
+    position: relative;
+
+}
+
+.dropdown-content {
+
+    position: absolute;
+
+    top: calc(100% + 8px);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    min-width: 250px;
+
+    background: #454b7a;
+
+    border: 2px solid #d8af72;
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+
+    z-index: 9999;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease;
+
+}
+
+
+.dropdown-content button {
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 14px 18px;
+
+    background: transparent;
+
+    color: white;
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+.dropdown-content button:hover {
+
+    background: rgba(255,255,255,.1);
+
+}
+
+
+
+.dropdown-content.open {
+
+    visibility: visible;
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+.exam-btn {
+
+    background: rgba(216,175,114,.15);
+
+}
+
+.practice-dropdown {
+    position: relative;
+    overflow: visible;
+    z-index: 1000;
+}

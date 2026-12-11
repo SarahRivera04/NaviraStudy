@@ -1,0 +1,40 @@
+Sarah A. Rivera Ruiz
+Proyecto Final: 
+COMP2053. DESARROLLO WEB INTEGRADOR (FULL_STACK)
+
+## Objetivo
+
+
+## Funcionalidades
+- Registro e inicio de sesion de usuarios 
+- Crear, leer, actualizar y eliminar tareas
+- Filtrar tareas por estado y fecha de vencimiento 
+- Validacion de datos
+- Manejo de errores con respuestas claras en JSON
+
+## Endpoints
+- POST /api/auth/register -> para crear una nueva cuenta
+- POST /api/auth/login -> para iniciar una sesion
+- POST /api/tasks -> para crear una nueva tarea 
+- GET /api/tasks -> para leer todas las tareas del usuario
+- GET /api/tasks/:id -> para leer una tarea especifica del usuario
+- PUT /api/tasks/:id -> para modificar una tarea 
+- DELETE /api/tasks/:id -> para borrar una tarea
+
+## Tecnologias Utilizadas
+- Node.js
+- Express.js
+- MySQL
+- JWT (JSON Web Tokens)
+- bcrypt
+
+## How to Run
+1. Clone the repository in vs code 
+2. Install dependencies (in terminal)
+    - npm install 
+3. Add you .env file
+4. Run the server (in terminal)
+    - cd backend
+    - node src/server.js
+5. Run live server
+

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Polaris</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+        <link rel="stylesheet" href="/frontend/style/background.css"/>
+        <link rel="stylesheet" href="/frontend/style/tasks.css"/>
+        <link rel="stylesheet" href="/frontend/style/auth.css"/>
+        <link rel="stylesheet" href="/frontend/style/ai.css"/> 
+        <link rel="stylesheet" href="/frontend/style/profile.css"/> 
+    </head>
+    
+    <body>
+        <!--NAVIGATION BAR-->
+        <nav class="navbar navbar-expand-md fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="../home/home.html">Navira</a>
+
+                <!-- MENU ICON -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <!-- NAVIGATION LINKS -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class = "nav-item">
+                            <a href="../activity-record/activity.html">Tasks</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href="../polaris-ai/polaris.html">Polaris</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href="../flashcards/decks.html">Flashcards</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href="../study-timer/pomodoro.html">Pomodoro</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a class = "active"  href="../profile/profile.html">Profile</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="profile-page">
+        <!-- PROFILE BANNER -->
+        <div class="profile-banner">
+            <img id="profileBanner" src="/frontend/images/default-banner.png">
+            <div class="banner-actions">
+                <button id="notificationBtn" class="banner-btn"><i class="bi bi-bell-fill"></i></button>
+                <button id="editProfileBtn" class="banner-btn"><i class="bi bi-pencil"></i></button>
+            </div>
+        </div>
+
+        <!-- USER PFP + INFORMATION -->
+        <section class="profile-header">
+            <div class="profile-image-container">
+                <img id="profilePicture" class="profile-picture" src="/frontend/images/default-pfp.png">
+            </div>
+            
+            <div class="profile-info">
+                <h1 id="fullName">Loading...</h1>
+                <h3 id="schoolName"></h3>
+                <p id="classification"></p>
+                <div class="divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-dot"></span>
+                    <span class="divider-star">✦</span>
+                    <span class="divider-dot"></span>
+                    <span class="divider-line"></span>
+                </div>
+                <p id="bio"></p>
+                <div class="divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-dot"></span>
+                    <span class="divider-star">✦</span>
+                    <span class="divider-dot"></span>
+                    <span class="divider-line"></span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FREINDS -->
+        <section class="dashboard-card">
+            <div class="card-header">
+                <h2>My Friends</h2>
+                <button id="viewAllFriends" class="view-all" hidden>View All</button>
+            </div>
+            <div id="friendsList" class="friends-list"></div>
+        </section>   
+        
+        <!-- MY PROGRESS -->
+        <section class="dashboard-card">
+            <div class="section-head">
+                <h2>My Progress</h2>
+            </div>
+            <div class="streak-row">
+                <div id="weekStars" class="week-stars"></div>
+                <div class="streak-count">
+                    <span id="streakNumber">0</span>
+                    <small>day streak!</small>
+                </div>
+            </div>
+            <div class="review-row">
+                <div class="review-ring">
+                    <div class="review-ring-inner">
+                        <span>Monthly Review:</span>
+                        <strong id="reviewMonth">MONTH</strong>
+                    </div>
+                </div>
+                <div id="progressBars" class="progress-bars"></div>
+            </div>
+            <p class="month-total">
+                So far, you’ve studied for a total of<br>
+                <span id="monthTotal">0 mins</span> this month
+            </p>
+        </section>
+
+        <!-- MANAGEMENT TOOLS -->
+        <section class="dashboard-card">
+            <h2>Management Tools - Coming Soon</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="bi bi-table"></i>
+                    <h4>Grade Records</h4>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-calculator"></i>
+                    <h4>Grade Calculator</h4>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-award-fill"></i>
+                    <h4>Achievements</h4>
+                </div>
+                <div class="stat-card">
+                    
+                </div>
+            </div>
+        </section>
+
+        <div id="friendsModal" class="friends-modal hidden">
+            <div class="friends-modal-content">
+                <div class="modal-header">
+                    <h2>Add Friends</h2>
+                    <button id="closeFriendsModal" class="close-modal">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+
+                <div class="friends-tabs">
+                    <button id="findFriendsTab" class="tab-btn active">
+                        Find Friends
+                    </button>
+                    <button id="friendRequestsTab" class="tab-btn">
+                        Friend Requests
+                    </button>
+                </div>
+
+                <div class="divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-dot"></span>
+                    <span class="divider-star">✦</span>
+                    <span class="divider-dot"></span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <div id="findFriendsContent" class="tab-content">
+                    <h4>Share with Friends!</h4>
+                    <div class="your-information">
+                        <div class="user-info-box">
+                            <p>Your Username:</p>
+                            <div id="userNameDisplay">Loading...</div>
+                        </div>
+                        <div class="user-info-box">
+                            <p>Your User ID:</p>
+                            <div id="userIdDisplay">Loading...</div>
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <span class="divider-line"></span>
+                        <span class="divider-dot"></span>
+                        <span class="divider-star">✦</span>
+                        <span class="divider-dot"></span>
+                        <span class="divider-line"></span>
+                    </div>
+                   
+                    <h4>Find your Friends!</h4>
+                    <div class="friend-search">
+                        <input type="number" id="receiverId" placeholder="Enter User ID">
+                        <button class="req-btn" id="sendFriendRequestBtn">Send Request</button>
+                    </div>
+                    <div id="sendRequestMessage"></div>
+                </div>
+
+                <!-- REQUESTS TAB -->
+                <div id="friendRequestsContent" class="tab-content hidden">
+                    <h2>Friend Requests</h2>
+                    <div id="requestsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../shared/config.js"></script>
+        <script src="../shared/auth.js"></script>
+        <script src="../shared/utils.js"></script>
+        <script src="../shared/session-guard.js"></script>
+        <script src="../profile/profile.js"></script>
+    </body>
+</html>
+

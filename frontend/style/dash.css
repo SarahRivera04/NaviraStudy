@@ -1,0 +1,22 @@
+header {
+    background-color: #242350;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.logo {
+    left: 100px;
+}
+
+.nav {
+    position: center;  
+}
+
+.nav a{
+    color: rgb(194, 214, 249);
+}

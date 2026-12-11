@@ -1,0 +1,241 @@
+.edit-profile-page{
+
+    max-width:900px;
+    top: 1px;
+    margin:120px auto 50px;
+
+    padding:40px;
+
+    background:#2b3460;
+
+    border-radius:25px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.2);
+}
+
+.edit-profile-page h1{
+
+    text-align:center;
+
+    font-size:2.8rem;
+
+    margin-bottom:40px;
+
+    color:white;
+}
+
+.edit-profile-page h2{
+    color:white;
+}
+
+.profile-picture-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    margin-bottom:50px;
+}
+
+.profile-preview{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:5px solid white;
+
+    margin-bottom:20px;
+}
+
+.change-photo-btn{
+
+    background:#7280ff;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.section-title{
+
+    font-size:1.4rem;
+
+    margin-bottom:20px;
+    padding-top: 10px;
+    padding-bottom:10px;
+
+
+}
+
+.banner-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+
+    margin-bottom:40px;
+}
+
+.banner-option{
+
+    height:90px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    border:4px solid transparent;
+
+    transition:.2s;
+}
+
+.banner-option:hover{
+
+    transform:scale(1.03);
+}
+
+.banner-option.selected{
+
+    border-color:#ffd54f;
+}
+
+.name-row{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:20px;
+}
+
+.form-group{
+
+    margin-bottom:25px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+}
+
+.form-control-custom{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#414d8c;
+
+    color:white;
+
+    font-size:1rem;
+}
+
+.form-control-custom:focus{
+
+    outline:none;
+
+    box-shadow:
+        0 0 0 3px #7280ff;
+}
+
+.bio-input{
+
+    min-height:120px;
+
+    resize:none;
+}
+
+.form-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:15px;
+
+    margin-top:40px;
+}
+
+
+@media(max-width:768px){
+
+    .name-row{
+
+        grid-template-columns:1fr;
+    }
+
+    .banner-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .edit-profile-page{
+
+        margin:100px 15px 30px;
+
+        padding:25px;
+    }
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    color:white;
+}
+
+
+
+.banner-option {
+    height: 120px;
+    border-radius: 20px;
+
+    background-size: cover;
+    background-position: center;
+
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.banner-option.selected {
+    border: 3px solid #ffd78c;
+}
+
+.security-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; }
+.security-value { margin:0; color:#b9c0ff; }
+.form-control-custom:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #454c78 inset;
+    -webkit-text-fill-color: #fff;
+}

@@ -1,0 +1,49 @@
+/* Extra styles for Explain It, Fill in the Blank, Quiz and Exam */
+.question-card.compact {
+    min-height: 140px;
+    padding: 24px;
+    font-size: 1.6rem;
+    white-space: pre-line;
+}
+
+.practice-hint {
+    margin: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.answer-input {
+    width: min(850px, 90vw);
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(216, 175, 114, 0.5);
+    border-radius: 14px;
+    color: white;
+    font-family: "Lora", serif;
+    font-size: 1.1rem;
+}
+.answer-input:focus { outline: none; border-color: #d8af72; }
+textarea.answer-input { resize: vertical; }
+
+#answer-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.feedback-box {
+    width: min(850px, 90vw);
+    padding: 16px 20px;
+    border: 2px solid;
+    border-radius: 14px;
+    background: rgba(49, 56, 106, 0.95);
+    color: white;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+.feedback-box strong { display: block; margin-bottom: 6px; color: #d8af72; }
+.feedback-box.correct   { border-color: #4caf50; }
+.feedback-box.partial   { border-color: #d8af72; }
+.feedback-box.incorrect { border-color: #f44336; }

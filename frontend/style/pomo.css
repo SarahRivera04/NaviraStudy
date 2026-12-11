@@ -1,0 +1,214 @@
+/* ---------- PAGE ---------- */
+.page-wrapper {
+    max-width: 1400px;
+    margin: 120px auto 50px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- HEADER ---------- */
+.pomo-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.pomo-tools {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.pomo-tools .tool-btn {
+    min-width: 96px;
+    padding: 12px 26px;
+    font-size: 1.15rem;
+    border-radius: 12px;
+}
+
+/* ---------- MODALS ---------- */
+.modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 18, 50, 0.65);
+    backdrop-filter: blur(3px);
+}
+.modal-backdrop.open { display: flex; }
+
+.modal-card {
+    position: relative;
+    width: 380px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #353b6d;
+    color: rgb(194, 214, 249);
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(10, 12, 40, 0.5);
+}
+.modal-card h3 { margin-bottom: 20px; }
+.modal-card label { margin-top: 12px; }
+.modal-card input { margin-top: 5px; }
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: 0;
+    color: rgb(194, 214, 249);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.modal-close:hover { color: #fff; }
+
+.pomo-task {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+}
+.pomo-task small { display: block; opacity: 0.7; }
+.pomo-empty { font-size: 13px; opacity: 0.7; }
+
+.tasks-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: rgba(255, 191, 107, 0.85);
+    text-decoration: none;
+}
+.tasks-link:hover { color: rgb(253, 200, 132); }
+
+/* ---------- TIMER SECTION ---------- */
+.timer-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 25px;
+}
+
+.circle-btn {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.2);
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+.circle-btn:hover { background: rgba(0, 0, 0, 0.32); }
+.circle-btn:active { transform: scale(0.96); }
+
+/* ---------- MOON TIMER ---------- */
+/* --dark (0 lit -> 1 fully shadowed) is set from JS and drives the border and glow */
+.moon-timer {
+    --dark: 0;
+    position: relative;
+    overflow: hidden;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 8px solid color-mix(in srgb, #8b96d2 calc(var(--dark) * 100%), #c9b6a8);
+    box-shadow: 0 0 60px color-mix(in srgb, color-mix(in srgb, #8b96d2 calc(var(--dark) * 100%), #f1e9d2) 40%, transparent);
+}
+
+#moon-light {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #faf3df, #f1e9d2 55%, #e6dbbd);
+    z-index: 1;
+}
+
+/* craters */
+#moon-light::before, #moon-light::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(160, 140, 100, 0.14);
+}
+#moon-light::before { width: 17%; height: 17%; top: 18%; right: 18%; }
+#moon-light::after  { width: 11%; height: 11%; bottom: 20%; right: 34%; }
+
+/* the shadow is moved every frame from JS, so no CSS transition (it would make it stutter) */
+#moon-shadow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #3b4075;
+    z-index: 3;
+    transform: translate3d(100%, 0, 0);
+    will-change: transform;
+}
+
+/* two copies of the text: dark blue on the lit moon, light blue inside the shadow */
+.moon-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    color: #1f2a5c;
+}
+#shadow-text {
+    z-index: auto;
+    color: #bcd0ff;
+    will-change: transform;
+}
+
+.time-text {
+    font-size: 6rem;
+    font-family: "Playfair Display", serif;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.mode-text {
+    font-size: 1.8rem;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* ---------- ROUND DISPLAY ---------- */
+#round-display {
+    text-align: center;
+    font-size: 1.3rem;
+    margin: 20px 0 25px;
+    color: #2e345f;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .timer-section { gap: 20px; }
+    .moon-timer { width: 320px; height: 320px; }
+    .time-text { font-size: 4.2rem; }
+    .mode-text { font-size: 1.4rem; }
+}
+
+@media (max-width: 768px) {
+    .timer-section { flex-direction: column; }
+    .moon-timer { width: 280px; height: 280px; }
+    .time-text { font-size: 3.5rem; }
+    .circle-btn { width: 70px; height: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circle-btn { transition: none; }
+}

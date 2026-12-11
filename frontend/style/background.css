@@ -1,0 +1,171 @@
+/*BACKGROUND AND HEADER CSS FILE*/
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*BACKGROUND*/
+body {
+    background-image: linear-gradient(to bottom, #2D336B, #535D99, #A9B5DF );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Lora', Georgia, serif;
+    background:
+        /* Large stars */
+        radial-gradient(circle at 10% 15%, rgba(255,255,255,0.7) 2px, transparent 3px),
+        radial-gradient(circle at 25% 80%, rgba(255,255,255,0.6) 2px, transparent 3px),
+        radial-gradient(circle at 75% 25%, rgba(255,255,255,0.7) 2px, transparent 3px),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.6) 2px, transparent 3px),
+
+        /* Medium stars */
+        radial-gradient(circle at 15% 40%, rgba(255,255,255,0.5) 1.5px, transparent 2px),
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,0.4) 1.5px, transparent 2px),
+        radial-gradient(circle at 35% 20%, rgba(255,255,255,0.4) 1.5px, transparent 2px),
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.5) 1.5px, transparent 2px),
+        radial-gradient(circle at 85% 60%, rgba(255,255,255,0.4) 1.5px, transparent 2px),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.5) 1.5px, transparent 2px),
+
+        /* Small stars */
+        radial-gradient(circle at 40% 5%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 65% 15%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 95% 20%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 30% 50%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 5% 60%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 40% 85%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 65% 35%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 75% 90%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 90% 45%, rgba(255,255,255,0.4) 1px, transparent 2px),
+        radial-gradient(circle at 55% 75%, rgba(255,255,255,0.3) 1px, transparent 2px),
+
+        /* Gradient background */
+        linear-gradient(to bottom, #2D336B, #535D99, #A9B5DF);
+
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+}
+
+/*HEADER*/
+header {
+    background-color: #242350;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.navbar {
+    background-color: #242350;
+    color:aliceblue;
+    z-index: 9999;
+}
+
+.navbar-nav .nav-item {
+    color:aliceblue; 
+    text-decoration: none;
+    transition: color 0.2s ease;
+    
+}
+
+.nav-item a {
+    color:aliceblue; 
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav{
+    gap: 10px;
+}
+
+.nav-item .active {
+    color:rgb(255, 191, 107);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.navbar-brand{
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: rgb(194, 214, 249);
+    margin-bottom: 0px;
+}
+
+.navbar-brand:hover, .navbar-nav .nav-item a:hover{
+    color:rgb(255, 232, 165);
+}
+
+.navbar-toggler {
+    border: none !important;
+    box-shadow: none !important;
+    background: none !important;
+}
+
+.navbar-toggler:focus {
+    background: transparent;
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.material-symbols-outlined {
+font-size: 36px;
+color: rgb(194, 214, 249);
+border: none;
+}
+
+.material-symbols-outlined:hover {
+color: rgb(255, 191, 107);
+}
+
+.profile-picture {
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.nav-profile-picture {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0a102d65;
+}
+
+.profile-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 15px;
+}
+
+.navbar-nav {
+    align-items: center;
+}
+
+.nav-profile-picture {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffd54f;
+    display: block;
+}
+
+.navbar .nav-item:last-child {
+    display: flex;
+    align-items: center;
+}
