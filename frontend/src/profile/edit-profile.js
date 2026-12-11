@@ -156,7 +156,7 @@ function populateForm(data) {
         data.user.bio || "";
 
     document.getElementById("previewPicture").src =
-    resolveImage(data.user.profile_picture, "/frontend/images/default-pfp.png");
+    resolveImage(data.user.profile_picture, "/images/default-pfp.png");
     currentPicture = data.user.profile_picture;
     selectedBanner =
         data.user.profile_banner;

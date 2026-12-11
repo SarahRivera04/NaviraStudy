@@ -34,7 +34,7 @@ async function handleLogin() {
             localStorage.setItem('token', data.token);
 
             setSuccess('Login successful! Redirecting...');
-            setTimeout(() => window.location.href = '/frontend/src/home/home.html', 1500);
+            setTimeout(() => window.location.href = '/src/home/home.html', 1500);
         } else if (res.status === 401) {
             setError(data.message || 'Invalid credentials.');
         } else {

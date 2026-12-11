@@ -85,7 +85,7 @@
                     ${selected ? "" : `<h4>${label(key)}</h4>`}
                     ${groups[key].map(t => `
                         <a class="home-task ${t.done ? "done" : ""} text-decoration-none"
-                           href="../activity-record/activity.html">
+                           href="/src/activity-record/activity.html">
                             <span class="home-check"></span>
                             <span class="home-task-title">${esc(t.title)}</span>
                         </a>

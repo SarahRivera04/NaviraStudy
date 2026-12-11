@@ -1,7 +1,7 @@
 (() => {
     const API = "http://localhost:3000/api";
-    const DEFAULT_PFP = "/frontend/images/default-pfp.png";
-    const DEFAULT_BANNER = "/frontend/images/default-banner.jpg";
+    const DEFAULT_PFP = "/images/default-pfp.png";
+    const DEFAULT_BANNER = "/images/default-banner.jpg";
     const POLL_MS = 30000;
 
     let allFriends = [];
@@ -80,7 +80,7 @@
         const profileImage = img(user.profile_picture);
         $("profilePicture").src = profileImage;
 
-        const DEFAULT_BANNER = "/frontend/images/default-banner.png";
+        const DEFAULT_BANNER = "/images/default-banner.png";
 
         function bannerSrc(path) {
             if (!path) return DEFAULT_BANNER;
