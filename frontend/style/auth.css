@@ -127,7 +127,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 /*---- Submit Button ----*/
-.submit-btn,.stat-card, .send-btn, .addflash-btn, .change-photo-btn, .save-btn, .cancel-btn {
+.submit-btn, .send-btn, .addflash-btn, .change-photo-btn, .save-btn, .cancel-btn {
     margin-top: 18px;
     margin-bottom: 5px;
     width: 40%;
