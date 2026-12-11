@@ -199,7 +199,7 @@ function showCompletion() {
                 class="study-btn"
                 onclick="
                     window.location.href=
-                    'decks.html'
+                    '../flashcards/decks.html'
                 ">
 
                 Back To Deck
