@@ -41,6 +41,18 @@ app.use(
     )
 );
 
+app.use(
+ express.static(
+  path.resolve(__dirname, "../../frontend")
+ )
+);
+
+app.get("/", (req, res) => {
+ res.sendFile(
+  path.resolve(__dirname, "../../frontend/login.html")
+ );
+});
+
 //TEST ROUTE - check health 
 app.get("/api/health", (req, res) => {
     res.json({status: "ok"});
