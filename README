@@ -3,11 +3,20 @@ Proyecto Final:
 COMP2053. DESARROLLO WEB INTEGRADOR (FULL_STACK)
 
 ## Objetivo
-
+Desarrollar una plataforma web de estudio que permita a los usuarios registrarse, 
+administrar sus actividades académicas y acceder a herramientas de apoyo para el aprendizaje, 
+tales como un tutor de inteligencia artificial, tarjetas de estudio (flashcards), ejercicios de práctica, 
+exámenes simulados y un temporizador de estudio basado en la técnica Pomodoro, utilizando una base de datos relacional y 
+tecnologías web modernas. La plataforma estará orientada a facilitar la organización académica, promover el aprendizaje 
+activo y proporcionar recursos accesibles que contribuyan al éxito académico de los estudiantes.
 
 ## Funcionalidades
 - Registro e inicio de sesion de usuarios 
 - Crear, leer, actualizar y eliminar tareas
+- Crear, leer, actualizar y eliminar tarjetas de estudio (flashcards) y conjuntos de tarjetas de estudio (decks)
+- Estudiar mediante practicas de flashcards, pareo, cierto y falso, quizzes, examenes, entre otros. 
+- Temorizador de estudio (Pomodoro)
+- Solicitar, aceptar y rechazar amistades
 - Filtrar tareas por estado y fecha de vencimiento 
 - Validacion de datos
 - Manejo de errores con respuestas claras en JSON
@@ -27,6 +36,9 @@ COMP2053. DESARROLLO WEB INTEGRADOR (FULL_STACK)
 - MySQL
 - JWT (JSON Web Tokens)
 - bcrypt
+- Gemini API
+- TiDB
+- Render
 
 ## How to Run
 1. Clone the repository in vs code 
