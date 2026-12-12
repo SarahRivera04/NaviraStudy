@@ -5,7 +5,6 @@ const db = require("../config/db");
 exports.createTask = (data, callback) => {
     const sql = `INSERT INTO tasks 
     (title, task_description, task_status, due_date, user_id) VALUES (?, ?, ?, ?, ?)`;
-
     db.query(sql, data, callback);
 };
 

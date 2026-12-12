@@ -9,7 +9,6 @@ exports.createDeck = (data, userId, callback) => {
             message: "Deck name is required"
         });
     }
-
     const deckData = [
         data.deck_name.trim(), 
         data.description || null,
@@ -17,7 +16,6 @@ exports.createDeck = (data, userId, callback) => {
         data.category || null, 
         userId
     ];
-
     deckModel.createDeck(deckData, callback);
 };
 

@@ -2,7 +2,6 @@ const db = require("../config/db");
 
 exports.getUserById = (userId) => {
     return new Promise((resolve, reject) => {
-
         const sql = `
         SELECT
             id,
@@ -56,49 +55,37 @@ exports.getStudyStats = (userId) => {
 };
 
 exports.getDeckStats = (userId) => {
-
     return new Promise((resolve, reject) => {
-
         const sql = `
         SELECT COUNT(*) AS totalDecks
         FROM flashcard_decks
         WHERE user_id = ?
         `;
-
         db.query(sql, [userId], (err, results) => {
             if (err) return reject(err);
 
             resolve(results[0]);
         });
-
     });
-
 };
 
 exports.getActivityDays = (userId) => {
-
     return new Promise((resolve, reject) => {
-
         const sql = `
         SELECT COUNT(*) AS activeDays
         FROM user_activity
         WHERE user_id = ?
         `;
-
         db.query(sql, [userId], (err, results) => {
             if (err) return reject(err);
 
             resolve(results[0].activeDays);
         });
-
     });
-
 };
 
 exports.getFavoriteMode = (userId) => {
-
     return new Promise((resolve, reject) => {
-
         const sql = `
         SELECT
             activity_type,
@@ -109,30 +96,20 @@ exports.getFavoriteMode = (userId) => {
         ORDER BY total DESC
         LIMIT 1
         `;
-
         db.query(sql, [userId], (err, results) => {
             if (err) return reject(err);
-
             resolve(
                 results.length
                     ? results[0].activity_type
                     : null
             );
         });
-
     });
-
 };
 
-exports.updateProfile = (
-    userId,
-    profileData
-) => {
-
+exports.updateProfile = (userId, profileData) => {
     return new Promise((resolve, reject) => {
-
-        const sql = `
-        UPDATE users
+        const sql = `UPDATE users
         SET
             first_name = ?,
             last_name = ?,
@@ -144,9 +121,7 @@ exports.updateProfile = (
             profile_picture = ?,
             profile_banner = ?,
             profile_visibility = ?
-        WHERE id = ?
-        `;
-
+        WHERE id = ?`;
         db.query(
             sql,
             [
@@ -163,22 +138,15 @@ exports.updateProfile = (
                 userId
             ],
             (err, results) => {
-
                 if (err) return reject(err);
-
                 resolve(results);
-
             }
         );
-
     });
-
 };
 
 exports.getFriends = (userId) => {
-
     return new Promise((resolve, reject) => {
-
         const sql = `
             SELECT
                 u.id,
@@ -191,20 +159,13 @@ exports.getFriends = (userId) => {
             WHERE f.user_id = ?
             AND f.status = 'accepted'
         `;
-
         db.query(sql, [userId], (err, results) => {
-
             if (err) return reject(err);
-
             resolve(results);
-
         });
-
     });
-
 };
 
-// Mark today as an active day (safe to call many times a day)
 exports.recordActivity = (userId) => {
     return new Promise((resolve, reject) => {
         const sql = `
@@ -218,7 +179,6 @@ exports.recordActivity = (userId) => {
     });
 };
 
-// Distinct active days, newest first, as 'YYYY-MM-DD' strings
 exports.getActivityDates = (userId) => {
     return new Promise((resolve, reject) => {
         const sql = `

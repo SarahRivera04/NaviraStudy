@@ -7,52 +7,15 @@ router.get("/test", (req, res) => {
     });
 });
 
-const friendController =
-    require("../controllers/friend-controller");
+const friendController = require("../controllers/friend-controller");
+const authenticate = require("../middlewares/auth-middleware");
 
-const authenticate =
-    require("../middlewares/auth-middleware");
-
-router.post(
-    "/request",
-    authenticate,
-    friendController.sendRequest
-);
-
-router.get(
-    "/requests",
-    authenticate,
-    friendController.getRequests
-);
-
-router.get(
-    "/request-count",
-    authenticate,
-    friendController.getRequestCount
-);
-
-router.post(
-    "/accept/:id",
-    authenticate,
-    friendController.acceptRequest
-);
-
-router.post(
-    "/decline/:id",
-    authenticate,
-    friendController.declineRequest
-);
-
-router.get(
-    "/search",
-    authenticate,
-    friendController.searchUsers
-);
-
-router.get(
-    "/list",
-    authenticate,
-    friendController.getFriends
-);
+router.post("/request", authenticate, friendController.sendRequest);
+router.get("/requests", authenticate, friendController.getRequests);
+router.get("/request-count", authenticate, friendController.getRequestCount);
+router.post("/accept/:id", authenticate, friendController.acceptRequest);
+router.post("/decline/:id", authenticate, friendController.declineRequest);
+router.get("/search", authenticate, friendController.searchUsers);
+router.get("/list", authenticate,friendController.getFriends);
 
 module.exports = router;

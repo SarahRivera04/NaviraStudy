@@ -1,7 +1,5 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
-
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-
 const SYSTEM_PROMPT = `
 You are Polaris, the study assistant inside Navira, a study app for students.
 
@@ -44,7 +42,6 @@ const model = genAI.getGenerativeModel({
     generationConfig: { temperature: 0.7 }
 });
 
-// Gemini needs history that starts with a user turn and alternates user/model
 function normalizeHistory(history) {
     if (!Array.isArray(history)) return [];
 
@@ -62,7 +59,6 @@ function normalizeHistory(history) {
     return cleaned;
 }
 
-// Removes leftover Markdown/LaTeX without damaging normal text such as "C#" or "$5"
 function cleanResponse(text) {
     return text
         .replace(/^\s*\*\s+/gm, "- ")
@@ -87,7 +83,6 @@ exports.generativeResponse = async (message, history = []) => {
 };
 
 
-/*---- EXPLAIN IT: grades a student's own explanation of a flashcard ----*/
 const EVAL_PROMPT = `
 You are Polaris, a friendly study tutor grading a student's explanation of a flashcard concept.
 

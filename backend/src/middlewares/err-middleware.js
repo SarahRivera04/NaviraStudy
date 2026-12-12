@@ -1,4 +1,4 @@
-//Global error handling middleware 
+// GLOBAL ERROR HANDLER
 module.exports = (err, req, res, next) => {
     console.error(err);
 

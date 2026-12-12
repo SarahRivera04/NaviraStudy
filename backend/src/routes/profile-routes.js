@@ -13,22 +13,9 @@ router.get("/", authMiddleware, profileController.getProfile);
 // Update profile
 router.put("/", authMiddleware, profileController.updateProfile);
 
-router.post(
-    "/upload-profile-picture",
-    authMiddleware,
-    upload.single("picture"),
-    profileController.uploadProfilePicture
-);
-
-router.post(
-    "/upload-banner",
-    authMiddleware,
-    upload.single("picture"),
-    profileController.uploadProfilePicture
-);
-
+router.post("/upload-profile-picture", authMiddleware, upload.single("picture"), profileController.uploadProfilePicture);
+router.post("/upload-banner", authMiddleware, upload.single("picture"), profileController.uploadProfilePicture);
 router.get("/progress", authMiddleware, progressController.getProgress);
-
 router.post("/sessions", authMiddleware, async (req, res) => {
     try {
         const userId = req.user.id ?? req.user.userId;

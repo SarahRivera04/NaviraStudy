@@ -66,36 +66,18 @@ exports.updateFlashcard = (req, res) => {
 };
 
 // DELETE FLASHCARD
-exports.deleteFlashcard = (
-    req,
-    res
-) => {
+exports.deleteFlashcard = (req, res) => {
+    const flashcardId = req.params.id;
+    const userId =req.user.id;
 
-    const flashcardId =
-        req.params.id;
-
-    const userId =
-        req.user.id;
-
-    flashcardService.deleteFlashcard(
-        flashcardId,
-        userId,
-        (err, result) => {
-
-            if (err) {
-
-                return res.status(
-                    err.status || 500
-                ).json({
-                    message:
-                        err.message
-                });
-
-            }
-
-            res.json(result);
-
+    flashcardService.deleteFlashcard(flashcardId, userId, (err, result) => {
+        if (err) {
+            return res.status(
+                err.status || 500
+            ).json({
+                message: err.message
+            });
         }
-    );
-
+        res.json(result);
+    });
 };

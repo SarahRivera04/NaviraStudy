@@ -24,6 +24,7 @@ app.use((req, res, next) => {
     console.log(`${req.method} ${req.url}`);
     next();
 });
+
 console.log(
     "Serving uploads from:",
     path.resolve(
@@ -31,6 +32,7 @@ console.log(
         "../../frontend/uploads"
     )
 );
+
 app.use(
     "/uploads",
     express.static(

@@ -1,11 +1,14 @@
+//IMPORT DEPENDENCIES
 const Friend = require("../models/friend-model");
 
+//HANDLE ERRORS
 function handleError(res, err) {
     const status = err.status || 500;
     if (status === 500) console.error(err);
     res.status(status).json({ error: err.message });
 }
 
+//SEND FRIEND REQUEST
 async function sendRequest(req, res) {
     try {
         const identifier = req.body.identifier ?? req.body.receiverId;
@@ -16,6 +19,7 @@ async function sendRequest(req, res) {
     }
 }
 
+//GET PENDING REQUESTS
 async function getRequests(req, res) {
     try {
         res.json(await Friend.getPendingRequests(req.user.id));
@@ -24,6 +28,7 @@ async function getRequests(req, res) {
     }
 }
 
+//GET PENDING REQUEST COUNT
 async function getRequestCount(req, res) {
     try {
         const total = await Friend.getPendingRequestCount(req.user.id);
@@ -33,6 +38,7 @@ async function getRequestCount(req, res) {
     }
 }
 
+//ACCEPT FRIEND REQUEST
 async function acceptRequest(req, res) {
     try {
         await Friend.acceptRequest(Number(req.params.id), req.user.id);
@@ -42,6 +48,7 @@ async function acceptRequest(req, res) {
     }
 }
 
+//DECLINE FRIEND REQUEST
 async function declineRequest(req, res) {
     try {
         await Friend.declineRequest(Number(req.params.id), req.user.id);
@@ -51,6 +58,7 @@ async function declineRequest(req, res) {
     }
 }
 
+//GET FRIEND LIST
 async function getFriends(req, res) {
     try {
         res.json(await Friend.getFriends(req.user.id));
@@ -58,6 +66,8 @@ async function getFriends(req, res) {
         handleError(res, err);
     }
 }
+
+//SEARCH USERS
 async function searchUsers(req, res) {
     try {
         const users = await Friend.searchUsers(req.query.q || "", req.user.id);
@@ -67,6 +77,7 @@ async function searchUsers(req, res) {
     }
 }
 
+//EXPORT CONTROLLER FUNCTIONS
 module.exports = {
     sendRequest,
     getRequests,

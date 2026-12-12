@@ -1,10 +1,9 @@
 const aiService = require("../services/ai-service");
-
 const MAX_MESSAGE_LENGTH = 2000;
 
+//POST /chat - receives messages from the user and returns AI reply
 exports.chat = async (req, res) => {
     const { message, history } = req.body;
-
     if (typeof message !== "string" || !message.trim()) {
         return res.status(400).json({ success: false, message: "Message is required." });
     }
@@ -27,9 +26,9 @@ exports.chat = async (req, res) => {
     }
 };
 
+//POST /evaluate - Recieves a term, definition asn the user's explination and asks the AI to evaluate it. 
 exports.evaluate = async (req, res) => {
     const { term, definition, explanation } = req.body;
-
     const valid = [term, definition, explanation].every(v => typeof v === "string" && v.trim());
     if (!valid) {
         return res.status(400).json({ success: false, message: "Term, definition and explanation are required." });

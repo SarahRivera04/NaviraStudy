@@ -13,10 +13,12 @@ const pool = mysql.createPool({
     connectionLimit: 10,
 });
 
+//Test Database Connection
 pool.getConnection((err, conn) => {
     if (err) return console.error("Database connection failed:", err);
     console.log("MySQL connected");
     conn.release();
 });
 
+//Export Database Connecttion Pool
 module.exports = pool;

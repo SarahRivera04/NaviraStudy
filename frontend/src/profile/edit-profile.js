@@ -9,11 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
         box.hidden = !box.hidden;
         if (box.hidden) ["currPass","newPass","confPass"].forEach(id => document.getElementById(id).value = "");
     });
-
     document
         .getElementById("saveBtn")
         .addEventListener("click", saveProfile);
-
     document
         .getElementById("discardBtn")
         .addEventListener("click", () => {
@@ -21,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
             window.location.href =
                 "../profile/profile.html";
         });
-
     document
         .querySelector(".change-photo-btn")
         .addEventListener("click", () => {
@@ -31,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     "profilePictureInput"
                 )
                 .click();
-
         });
 
     document
@@ -78,16 +74,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function loadProfile() {
-
     try {
-
-        const token =
-            localStorage.getItem(
-                "token"
-            );
-
-        const response =
-            await fetch(
+        const token =localStorage.getItem("token");
+        const response = await fetch(
                 "/api/profile",
                 {
                     headers: {
@@ -96,33 +85,22 @@ async function loadProfile() {
                     }
                 }
             );
-
         if (!response.ok) {
-
             throw new Error(
                 "Failed to load profile"
             );
-
         }
-
-        const data =
-            await response.json();
-
+        const data = await response.json();
         populateForm(data);
-
     } catch (error) {
-
         console.error(
             "Failed loading profile:",
             error
         );
-
     }
-
 }
 
 function populateForm(data) {
-
     document.getElementById(
         "firstName"
     ).value =
@@ -160,47 +138,30 @@ function populateForm(data) {
     currentPicture = data.user.profile_picture;
     selectedBanner =
         data.user.profile_banner;
-
     document
         .querySelectorAll(".banner-option")
         .forEach(option => {
-
             if (
                 option.dataset.banner === selectedBanner
             ) {
-
                 option.classList.add("selected");
-
             }
-
         });
 
 }
 
 function handleProfilePictureChange(event) {
-
-    const file =
-        event.target.files[0];
-
+    const file =event.target.files[0];
     if (!file) return;
-
-    selectedProfilePictureFile =
-        file;
-
-    const reader =
-        new FileReader();
-
+    selectedProfilePictureFile =file;
+    const reader =new FileReader();
     reader.onload = (e) => {
-
         document.getElementById(
             "previewPicture"
         ).src =
             e.target.result;
-
     };
-
     reader.readAsDataURL(file);
-
 }
 
 async function saveProfile() {
@@ -246,12 +207,8 @@ async function saveProfile() {
             if (!r.ok) throw new Error((await r.json()).error || "Password update failed.");
         }
 
-        const response =
-            await fetch(
-                "/api/profile",
-                {
+        const response =await fetch("/api/profile",{
                     method: "PUT",
-
                     headers: {
                         "Content-Type":
                             "application/json",
@@ -259,65 +216,28 @@ async function saveProfile() {
                         Authorization:
                             `Bearer ${token}`
                     },
-
                     body: JSON.stringify({
-
-                        first_name:
-                            document.getElementById(
-                                "firstName"
-                            ).value,
-
-                        last_name:
-                            document.getElementById(
-                                "lastName"
-                            ).value,
-
-                        username:
-                            document.getElementById(
-                                "username"
-                            ).value,
-
-                        school_name:
-                            document.getElementById(
-                                "school"
-                            ).value,
-
-                        classification:
-                            document.getElementById(
-                                "classification"
-                            ).value,
-
-                        bio:
-                            document.getElementById(
-                                "bio"
-                            ).value,
-
-                        profile_picture:
-                            profilePicturePath,
-
-                        profile_banner:
-                            bannerPath
+                        first_name:document.getElementById("firstName").value,
+                        last_name:document.getElementById("lastName").value,
+                        username:document.getElementById("username").value,
+                        school_name:document.getElementById("school").value,
+                        classification:document.getElementById("classification").value,
+                        bio:document.getElementById("bio").value,
+                        profile_picture:profilePicturePath,
+                        profile_banner:bannerPath
                     })
                 }
             );
 
         if (!response.ok) {
-
             throw new Error(
                 "Failed to update profile"
             );
-
         }
-
-        window.location.href =
-            "../profile/profile.html";
+        window.location.href ="../profile/profile.html";
 
     } catch (error) {
-
         console.error(error);
-
         alert(error.message || "Failed to save profile.");
-
     }
-
 }

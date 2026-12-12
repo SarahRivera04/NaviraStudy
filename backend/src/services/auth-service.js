@@ -34,32 +34,25 @@ exports.register = async (first_name, last_name, username, email, password, call
 //USER LOGIN SERVICE - handles user authentication (login)
 exports.login = (email, password, callback) => {
     userModel.findByEmail(email, async (err, results) => {
-
         if (err) return callback(err);
-
         if (results.length === 0) {
             return callback({
                 status: 401,
                 message: "Invalid credentials"
             });
         }
-
         const user = results[0];
-
         const isMatch = await bcrypt.compare(
             password,
             user.password
         );
-
         if (!isMatch) {
             return callback({
                 status: 401,
                 message: "Invalid credentials"
             });
         }
-
         userModel.updateLastLogin(user.id, (err) => {
-
             if (err) return callback(err);
             require("../models/profile-model").recordActivity(user.id).catch(console.error);
             const token = jwt.sign(
@@ -72,7 +65,6 @@ exports.login = (email, password, callback) => {
                     expiresIn: "1h"
                 }
             );
-
             return callback(null, token);
         });
     });

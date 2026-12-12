@@ -12,37 +12,32 @@ async function findUserByIdentifier(identifier) {
     if (!value) {
         throw httpError("Enter a username or user ID.");
     }
-
     let [rows] = await db.execute(
         "SELECT id, username FROM users WHERE username = ? LIMIT 1",
         [value]
     );
-
     if (!rows.length && /^\d+$/.test(value)) {
         [rows] = await db.execute(
             "SELECT id, username FROM users WHERE id = ? LIMIT 1",
             [Number(value)]
         );
     }
-
     if (!rows.length) {
         throw httpError("No user found with that username or ID.", 404);
     }
-
     return rows[0];
 }
 
 //SEND FRIEND REQUEST
 async function sendFriendRequest(senderId, identifier) {
     senderId = Number(senderId);
-
     const receiver = await findUserByIdentifier(identifier);
     const receiverId = Number(receiver.id);
 
     if (receiverId === senderId) {
         throw httpError("You cannot send a friend request to yourself.");
     }
-
+    
     const [alreadyFriends] = await db.execute(
         `SELECT 1 FROM friends
          WHERE user_id = ? AND friend_id = ? AND status = 'accepted'

@@ -36,60 +36,35 @@ exports.updateDeck = (data, callback) => {
 };
 
 //DELETE DECK
-exports.deleteDeck = (
-    deckId,
-    userId,
-    callback
-) => {
-
+exports.deleteDeck = (deckId, userId, callback) => {
     db.query(
-
-        `
-        DELETE fp
+        `DELETE fp
         FROM flashcard_progress fp
         INNER JOIN flashcards f
-            ON fp.flashcard_id = f.id
-        WHERE f.deck_id = ?
-        `,
+        ON fp.flashcard_id = f.id
+        WHERE f.deck_id = ?`,
         [deckId],
-
         err => {
-
             if (err)
                 return callback(err);
 
             db.query(
-
-                `
-                DELETE FROM flashcards
-                WHERE deck_id = ?
-                `,
+                `DELETE FROM flashcards
+                WHERE deck_id = ?`,
                 [deckId],
-
                 err => {
-
                     if (err)
                         return callback(err);
 
                     db.query(
-
-                        `
-                        DELETE FROM flashcard_decks
+                        `DELETE FROM flashcard_decks
                         WHERE id = ?
-                        AND user_id = ?
-                        `,
+                        AND user_id = ?`,
                         [deckId, userId],
-
                         callback
-
                     );
-
                 }
-
             );
-
         }
-
     );
-
 };

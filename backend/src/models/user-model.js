@@ -14,38 +14,18 @@ exports.checkEmailExists = (email, callback) => {
 };
 
 //CREATE NEW USER
-exports.createUser = (
-first_name,
-last_name,
-username,
-email,
-hashedPassword,
-callback
-) => {
- 
-const sql = `
-INSERT INTO users (
-first_name,
-last_name,
-username,
-email,
-password
-)
-VALUES (?, ?, ?, ?, ?)
-`;
- 
-db.query(
-sql,
-[
-first_name,
-last_name,
-username,
-email,
-hashedPassword
-],
-callback
-);
- 
+exports.createUser = (first_name, last_name, username, email, hashedPassword, callback ) => {
+    const sql = `
+        INSERT INTO users (
+        first_name,
+        last_name,
+        username,
+        email,
+        password
+        )
+        VALUES (?, ?, ?, ?, ?)`;
+    db.query(sql,[first_name, last_name, username, email, hashedPassword],callback
+    );
 };
 
 //UPDATES THE USER"S LAST LOG IN 

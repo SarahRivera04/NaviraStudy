@@ -1,5 +1,7 @@
+//IMPORT DEPENDENCIES
 const progressService = require("../services/progress-service");
 
+//GET PROGRESS
 exports.getProgress = async (req, res) => {
     try {
         console.log("progress user:", req.user);
